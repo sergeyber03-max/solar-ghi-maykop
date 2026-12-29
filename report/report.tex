@@ -1,0 +1,457 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\geometry{left=2.5cm, right=1.5cm, top=2cm, bottom=2cm}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+
+% Настройка оформления листингов кода Python
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{teal},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=6pt,
+    backgroundcolor=\color{black!3},
+    frame=single,
+    rulecolor=\color{black!20},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    extendedchars=true,
+    literate=
+        {А}{{\selectfont\char192}}1 {Б}{{\selectfont\char193}}1 {В}{{\selectfont\char194}}1 {Г}{{\selectfont\char195}}1 {Д}{{\selectfont\char196}}1 {Е}{{\selectfont\char197}}1 {Ж}{{\selectfont\char198}}1 {З}{{\selectfont\char199}}1 {И}{{\selectfont\char200}}1 {Й}{{\selectfont\char201}}1 {К}{{\selectfont\char202}}1 {Л}{{\selectfont\char203}}1 {М}{{\selectfont\char204}}1 {Н}{{\selectfont\char205}}1 {О}{{\selectfont\char206}}1 {П}{{\selectfont\char207}}1 {Р}{{\selectfont\char208}}1 {С}{{\selectfont\char209}}1 {Т}{{\selectfont\char210}}1 {У}{{\selectfont\char211}}1 {Ф}{{\selectfont\char212}}1 {Х}{{\selectfont\char213}}1 {Ц}{{\selectfont\char214}}1 {Ч}{{\selectfont\char215}}1 {Ш}{{\selectfont\char216}}1 {Щ}{{\selectfont\char217}}1 {Ъ}{{\selectfont\char218}}1 {Ы}{{\selectfont\char219}}1 {Ь}{{\selectfont\char220}}1 {Э}{{\selectfont\char221}}1 {Ю}{{\selectfont\char222}}1 {Я}{{\selectfont\char223}}1 {Ё}{{\selectfont\char168}}1
+        {а}{{\selectfont\char224}}1 {б}{{\selectfont\char225}}1 {в}{{\selectfont\char226}}1
+        {г}{{\selectfont\char227}}1 {д}{{\selectfont\char228}}1 {е}{{\selectfont\char229}}1
+        {ё}{{\selectfont\char184}}1 {ж}{{\selectfont\char230}}1 {з}{{\selectfont\char231}}1
+        {и}{{\selectfont\char232}}1 {й}{{\selectfont\char233}}1 {к}{{\selectfont\char234}}1
+        {л}{{\selectfont\char235}}1 {м}{{\selectfont\char236}}1 {н}{{\selectfont\char237}}1
+        {о}{{\selectfont\char238}}1 {п}{{\selectfont\char239}}1 {р}{{\selectfont\char240}}1
+        {с}{{\selectfont\char241}}1 {т}{{\selectfont\char242}}1 {у}{{\selectfont\char243}}1
+        {ф}{{\selectfont\char244}}1 {х}{{\selectfont\char245}}1 {ц}{{\selectfont\char246}}1
+        {ч}{{\selectfont\char247}}1 {ш}{{\selectfont\char248}}1 {щ}{{\selectfont\char249}}1
+        {ъ}{{\selectfont\char250}}1 {ы}{{\selectfont\char251}}1 {ь}{{\selectfont\char252}}1
+        {э}{{\selectfont\char253}}1 {ю}{{\selectfont\char254}}1 {я}{{\selectfont\char255}}1
+}
+
+\begin{document}
+
+% ==================== ТИТУЛЬНЫЙ ЛИСТ (стр. 1) ====================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+        \textbf{МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ} \\[0.4cm]
+        Федеральное государственное бюджетное образовательное учреждение\\
+        высшего образования \\[0.4cm]
+        \textbf{АДЫГЕЙСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ} \\[0.3cm]
+        НОК <<Институт точных наук и цифровых технологий>> \\[0.3cm]
+        Кафедра автоматизированных систем обработки информации и управления
+
+        \vfill
+
+        {\Large \textbf{ОТЧЕТ ПО ПРАКТИКЕ}} \\[0.8cm]
+        {\large \textbf{01 Солнечная радиация}}\\[0.4cm]
+        Соберите почасовые данные суммарной радиации на горизонтальной поверхности.\\
+        Приведите значения к $\text{кВт}\cdot\text{ч}/\text{м}^2$ за интервал и рассчитайте месячные суммы.\\
+        Источники --- PVGIS, Open-Meteo
+
+        \vfill
+
+        \begin{flushright}
+            \begin{minipage}{0.48\textwidth}
+                3 курс, группа ЗИВТ\_ТИИ \\[0.6cm]
+                Выполнил: \hfill С. А. Бережной \\
+                \rule{\textwidth}{0.4pt} \\[0.1cm]
+                \hfill 2026 г. \\[0.6cm]
+                Руководитель: \hfill \rule{3.5cm}{0.4pt} \\
+                \rule{\textwidth}{0.4pt} \\[0.1cm]
+                \hfill 2026 г.
+            \end{minipage}
+        \end{flushright}
+
+        \vfill
+
+        Майкоп, 2026 г.
+    \end{center}
+\end{titlepage}
+
+% ==================== СОДЕРЖАНИЕ (стр. 2) ====================
+\tableofcontents
+\newpage
+
+% ==================== РАЗДЕЛ 1 ====================
+\section{Формулировка задачи}
+Целью практического задания является формирование, предобработка, верификация и разведочный анализ (EDA) почасового датасета суммарной солнечной радиации на горизонтальной поверхности (\textit{Global Horizontal Irradiance}, GHI), объединённого с сопутствующими метеорологическими параметрами.
+
+В рамках поставленной задачи необходимо выполнить следующие этапы:
+\begin{enumerate}
+    \item Собрать почасовые данные суммарной солнечной радиации и погодных условий из открытых источников.
+    \item Провести аудит временной сетки, проверить данные на наличие пропусков, дубликатов и физических аномалий (например, ненулевой радиации в ночные часы).
+    \item Привести значения солнечной радиации к единицам измерения $\text{кВт}\cdot\text{ч}/\text{м}^2$ за часовой интервал.
+    \item Рассчитать месячные и годовые суммы инсоляции, а также основные статистические показатели.
+    \item Построить графики временных профилей и корреляционных зависимостей, проанализировать влияние высоты солнца и метеофакторов на GHI.
+    \item Оценить пригодность собранного датасета для дальнейшего решения задач прогнозирования и сформулировать выводы.
+\end{enumerate}
+
+\section{Описание проблемы и список источников данных}
+Точная оценка солнечного потенциала является критически важной задачей при проектировании фотоэлектрических станций, планировании режимов работы энергосистем с высокой долей возобновляемых источников энергии (ВИЭ), а также в задачах агрометеорологии и строительной теплофизики.
+
+Сложность анализа и прогнозирования солнечной радиации обусловлена сочетанием двух групп факторов:
+\begin{itemize}
+    \item \textbf{Астрономические (детерминированные) факторы:} высота солнца над горизонтом, время суток, день года и географическая широта местности. Они формируют верхнюю границу возможной инсоляции --- теоретическую радиацию при ясном небе.
+    \item \textbf{Метеорологические (стохастические) факторы:} общая и ярусная облачность (нижнего, среднего и верхнего ярусов), относительная влажность воздуха, температура, точка росы, атмосферное давление, осадки и скорость ветра. Именно они вызывают резкие колебания GHI в течение дня и межгодовую изменчивость.
+\end{itemize}
+
+Для формирования итогового набора данных были использованы два взаимодополняющих открытых источника:
+\begin{itemize}
+    \item \textbf{PVGIS} (\textit{Photovoltaic Geographical Information System}) --- геоинформационная система Объединённого исследовательского центра Европейской комиссии (JRC), предоставляющая проверенные спутниковые ряды солнечной радиации и параметры солнечной геометрии [1];
+    \item \textbf{Open-Meteo} --- открытый погодный API на базе данных атмосферного реанализа, предоставляющий почасовые ряды температуры, влажности, давления, облачности по ярусам, параметров ветра и осадков [2].
+\end{itemize}
+
+Итоговый датасет охватывает период с \texttt{2021-01-01 03:00:00} по \texttt{2023-12-31 23:00:00} (ровно 3 года за вычетом первых трёх часов 1 января 2021 г.) и содержит $26\,277$ почасовых записей по $14$ признакам.
+
+\subsection{Структура и описание признаков датасета}
+Полный перечень столбцов датасета, их типы данных, единицы измерения и физический смысл приведены в табл.~\ref{tab:features}.
+
+\begin{table}[h!]
+\centering
+\caption{Описание признаков итогового датасета ($26\,277$ строк, $0$ пропусков)}
+\label{tab:features}
+\small
+\begin{tabular}{llll}
+\toprule
+\textbf{Признак} & \textbf{Тип} & \textbf{Ед. изм.} & \textbf{Описание} \\
+\midrule
+\texttt{time} & \texttt{object} & дата-время & Метка времени (шаг 1 час) \\
+\texttt{GHI} & \texttt{float64} & $\text{Вт}/\text{м}^2$ & Суммарная солнечная радиация \\
+\texttt{sun\_height\_deg} & \texttt{float64} & град. & Высота солнца над горизонтом \\
+\texttt{temperature\_2m} & \texttt{float64} & $^\circ\text{C}$ & Температура воздуха на высоте 2 м \\
+\texttt{relative\_humidity\_2m} & \texttt{int64} & $\%$ & Относительная влажность воздуха \\
+\texttt{dew\_point\_2m} & \texttt{float64} & $^\circ\text{C}$ & Температура точки росы \\
+\texttt{surface\_pressure} & \texttt{float64} & гПа & Атмосферное давление у поверхности \\
+\texttt{cloud\_cover} & \texttt{int64} & $\%$ & Общая облачность \\
+\texttt{cloud\_cover\_low} & \texttt{int64} & $\%$ & Облачность нижнего яруса \\
+\texttt{cloud\_cover\_mid} & \texttt{int64} & $\%$ & Облачность среднего яруса \\
+\texttt{cloud\_cover\_high} & \texttt{int64} & $\%$ & Облачность верхнего яруса \\
+\texttt{wind\_speed\_10m} & \texttt{float64} & м/с & Скорость ветра на высоте 10 м \\
+\texttt{wind\_direction\_10m} & \texttt{int64} & град. & Направление ветра на высоте 10 м \\
+\texttt{precipitation} & \texttt{float64} & мм & Количество осадков за час \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==================== РАЗДЕЛ 3 ====================
+\section{Ход работы и анализ датасета}
+
+\subsection{Аудит качества данных и пересчёт единиц}
+Первичная проверка показала высокое качество исходного массива:
+\begin{itemize}
+    \item пропущенные значения (\texttt{NaN}) отсутствуют во всех $14$ столбцах;
+    \item шаг временной сетки строго постоянен и составляет $\Delta t = 1\text{ ч}$ (\texttt{0 days 01:00:00}) на всех $26\,276$ интервалах;
+    \item физические границы значений полностью адекватны: высота солнца меняется до $68{,}72^\circ$, облачность --- от $0$ до $100\,\%$, максимальная $\text{GHI}$ составляет $995{,}01\text{ Вт}/\text{м}^2$ в ясный летний полдень.
+\end{itemize}
+
+Поскольку исходные значения $\text{GHI}$ выражены в $\text{Вт}/\text{м}^2$ (при часовом шаге численно совпадают с $\text{Вт}\cdot\text{ч}/\text{м}^2$), перевод в энергию за часовой интервал ($\text{кВт}\cdot\text{ч}/\text{м}^2$) выполняется по формуле:
+\begin{equation}
+    E_{\text{GHI}} = \frac{\text{GHI} \cdot \Delta t}{1000} = \frac{\text{GHI}}{1000}.
+    \label{eq:ghi_kwh}
+\end{equation}
+
+Для расчёта месячных сумм $E_m$ и годовых сумм $E_y$ используются соотношения:
+\begin{equation}
+    E_m = \sum_{i \in m} E_{\text{GHI}, i}, \qquad E_y = \sum_{m=1}^{12} E_m.
+    \label{eq:sums}
+\end{equation}
+
+Оценка степени линейной связи между $\text{GHI}$ и метеорологическими параметрами выполняется с помощью коэффициента корреляции Пирсона:
+\begin{equation}
+    r_{xy} = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n}(x_i - \bar{x})^2 \sum_{i=1}^{n}(y_i - \bar{y})^2}}.
+    \label{eq:pearson}
+\end{equation}
+
+\subsection{Программная реализация анализа на Python}
+Для автоматизации предобработки, расчёта статистических характеристик и генерации графиков на языке Python [3] с использованием библиотек \texttt{pandas} [4] и \texttt{matplotlib}/\texttt{seaborn} [5] разработан скрипт. Ниже приведена часть с предобработкой и расчётами, полный код с построением графиков находится в файле \texttt{notebooks/02\_eda\_figures.ipynb}:
+
+\begin{lstlisting}[caption={Скрипт предобработки, расчёта сумм и визуализации данных}]
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_theme(style="whitegrid")
+plt.rcParams["font.sans-serif"] = ["DejaVu Sans"]
+plt.rcParams["axes.unicode_minus"] = False
+
+df = pd.read_csv("../data/dataset_raw.csv")
+df["time"] = pd.to_datetime(df["time"])
+df = df.sort_values("time").reset_index(drop=True)
+
+# Перевод GHI из Вт/м^2 (за 1 час) в кВт*ч/м^2 за интервал
+df["GHI_kWh_m2"] = df["GHI"] / 1000.0
+df["year"] = df["time"].dt.year
+df["month"] = df["time"].dt.month
+df["hour"] = df["time"].dt.hour
+df["year_month"] = df["time"].dt.to_period("M")
+
+def get_season(m):
+    if m in (12, 1, 2): return "Зима"
+    if m in (3, 4, 5):  return "Весна"
+    if m in (6, 7, 8):  return "Лето"
+    return "Осень"
+
+df["season"] = df["month"].apply(get_season)
+
+# Расчёт месячных и годовых сумм
+monthly = df.groupby("year_month")["GHI_kWh_m2"].sum().reset_index()
+annual = df.groupby("year")["GHI_kWh_m2"].sum()
+
+# Корреляционный анализ числовых признаков
+corr_cols = [
+    "GHI", "sun_height_deg", "temperature_2m", "relative_humidity_2m",
+    "dew_point_2m", "surface_pressure", "cloud_cover", "cloud_cover_low",
+    "cloud_cover_mid", "cloud_cover_high", "wind_speed_10m", "precipitation"
+]
+corr_matrix = df[corr_cols].corr()
+\end{lstlisting}
+
+\subsection{Сводные статистические показатели}
+Основные числовые характеристики распределения $\text{GHI}$ и метеопараметров:
+\begin{itemize}
+    \item максимальное значение $\text{GHI}$: $995{,}01\text{ Вт}/\text{м}^2$ ($0{,}9950\text{ кВт}\cdot\text{ч}/\text{м}^2$ за час), зафиксировано \texttt{2023-06-21 12:00:00} при высоте солнца $68{,}72^\circ$ и облачности $0\,\%$;
+    \item среднее $\text{GHI}$ по всем $26\,277$ часам (включая ночь): $151{,}22\text{ Вт}/\text{м}^2$;
+    \item среднее $\text{GHI}$ только в дневные часы (\texttt{sun\_height\_deg} $> 0$): $307{,}65\text{ Вт}/\text{м}^2$;
+    \item медианное значение $\text{GHI}$ по всему ряду равно $0{,}00\text{ Вт}/\text{м}^2$ (из-за доли ночных часов), $75$-й перцентиль --- $224{,}00\text{ Вт}/\text{м}^2$.
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\caption{Годовые суммы суммарной солнечной радиации (2021--2023 гг.)}
+\label{tab:annual}
+\begin{tabular}{ccc}
+\toprule
+\textbf{Год} & \textbf{Годовая сумма GHI, $\text{кВт}\cdot\text{ч}/\text{м}^2$} & \textbf{Отклонение от среднего, \%} \\
+\midrule
+2021 & 1296{,}26 & $-2{,}13\,\%$ \\
+2022 & 1312{,}14 & $-0{,}93\,\%$ \\
+2023 & 1365{,}14 & $+3{,}07\,\%$ \\
+\midrule
+\textbf{Среднее} & \textbf{1324{,}51} & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==================== РАЗДЕЛ 4: ГРАФИКИ И АНАЛИЗ ====================
+\section{Графики и выводы}
+
+\subsection{Месячные суммы и сезонная динамика}
+На рис.~\ref{fig:monthly} приведено распределение месячных сумм суммарной солнечной радиации за 2021--2023 гг. Наблюдается ярко выраженная годовая цикличность, характерная для умеренных широт: минимальные значения приходятся на зимние месяцы (около $33$--$63\text{ кВт}\cdot\text{ч}/\text{м}^2$), а максимум --- на май--август (до $216{,}27\text{ кВт}\cdot\text{ч}/\text{м}^2$ в июле 2021 г.). Максимальная месячная сумма больше минимальной примерно в $6{,}5$ раза.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{fig1_monthly_ghi.png}
+    \caption{Месячные суммы суммарной солнечной радиации (GHI)}
+    \label{fig:monthly}
+\end{figure}
+
+В табл.~\ref{tab:monthly} приведены рассчитанные месячные суммы $\text{GHI}$ за 2021 год по данным скрипта (остальные годы имеют аналогичный сезонный профиль с максимумами в июле каждого года: см. рис.~\ref{fig:monthly}).
+
+\begin{table}[h!]
+\centering
+\caption{Месячные суммы GHI за 2021 г. ($\text{кВт}\cdot\text{ч}/\text{м}^2$)}
+\label{tab:monthly}
+\begin{tabular}{lc|lc|lc|lc}
+\toprule
+\textbf{Месяц} & \textbf{GHI} & \textbf{Месяц} & \textbf{GHI} & \textbf{Месяц} & \textbf{GHI} & \textbf{Месяц} & \textbf{GHI} \\
+\midrule
+2021-01 & 39{,}85 & 2021-04 & 103{,}71 & 2021-07 & 216{,}27 & 2021-10 & 86{,}21 \\
+2021-02 & 42{,}64 & 2021-05 & 182{,}56 & 2021-08 & 165{,}67 & 2021-11 & 53{,}68 \\
+2021-03 & 96{,}31 & 2021-06 & 164{,}29 & 2021-09 & 102{,}39 & 2021-12 & 42{,}67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Среднесуточный профиль по сезонам}
+Среднесуточный ход $\text{GHI}$ в разрезе четырёх сезонов представлен на рис.~\ref{fig:diurnal}. Во все сезоны максимум приходится на околополуденное время (12:00). Летом продолжительность светового дня максимальна (ненулевые значения наблюдаются примерно с 05:00 до 19:00), а средний полуденный пик превышает $740\text{ Вт}/\text{м}^2$. Весной пик достигает $570\text{ Вт}/\text{м}^2$, осенью --- около $435\text{ Вт}/\text{м}^2$, а зимой --- около $275\text{ Вт}/\text{м}^2$.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.90\textwidth]{fig2_diurnal_profile.png}
+    \caption{Среднесуточный профиль солнечной радиации по сезонам}
+    \label{fig:diurnal}
+\end{figure}
+
+\subsection{Влияние высоты солнца и облачности}
+Зависимость $\text{GHI}$ от высоты солнца с цветовой индикацией общей облачности показана на рис.~\ref{fig:scatter}. Чётко прослеживается верхняя огибающая, соответствующая ясному небу (облачность близка к $0\,\%$, жёлто-зелёные точки): при заданном угле возвышения солнца она задаёт физический потолок радиации. При росте облачности до $80$--$100\,\%$ (тёмно-фиолетовые точки) $\text{GHI}$ существенно снижается из-за поглощения и рассеяния прямой солнечной радиации облачными слоями.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.90\textwidth]{fig3_ghi_vs_sun_cloud.png}
+    \caption{Зависимость GHI от высоты солнца и общей облачности}
+    \label{fig:scatter}
+\end{figure}
+
+\subsection{Корреляционный анализ признаков}
+На рис.~\ref{fig:corr} представлена матрица линейных корреляций Пирсона между всеми числовыми признаками датасета, рассчитанная по формуле (\ref{eq:pearson}). Сводка наиболее значимых корреляций именно с целевым показателем $\text{GHI}$ вынесена в табл.~\ref{tab:corr}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.88\textwidth]{fig4_corr_matrix.png}
+    \caption{Матрица корреляций числовых признаков датасета}
+    \label{fig:corr}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\caption{Коэффициенты корреляции Пирсона между GHI и признаками}
+\label{tab:corr}
+\begin{tabular}{lc|lc}
+\toprule
+\textbf{Признак} & \textbf{$r$ с GHI} & \textbf{Признак} & \textbf{$r$ с GHI} \\
+\midrule
+\texttt{sun\_height\_deg} & $+0{,}89$ & \texttt{cloud\_cover\_high} & $-0{,}15$ \\
+\texttt{temperature\_2m} & $+0{,}48$ & \texttt{cloud\_cover\_low} & $-0{,}13$ \\
+\texttt{dew\_point\_2m} & $+0{,}23$ & \texttt{surface\_pressure} & $-0{,}06$ \\
+\texttt{wind\_speed\_10m} & $+0{,}10$ & \texttt{precipitation} & $-0{,}06$ \\
+\texttt{relative\_humidity\_2m} & $-0{,}55$ & \texttt{cloud\_cover\_mid} & $-0{,}19$ \\
+\texttt{cloud\_cover} & $-0{,}18$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Анализ матрицы корреляций (рис.~\ref{fig:corr}) также выявляет сильную мультиколлинеарность между температурой воздуха и точкой росы ($r = 0{,}85$), а также между общей облачностью и облачностью верхнего ($r = 0{,}75$) и среднего ($r = 0{,}64$) ярусов. Это важно учитывать при построении линейных моделей регрессии.
+
+\subsection{Оценка применимости датасета для задач прогнозирования}
+Сформированный набор данных полностью готов к использованию в задачах машинного обучения для почасового и краткосрочного прогнозирования $\text{GHI}$. Для перехода к моделированию был подготовлен очищенный набор \texttt{dataset\_clean.parquet} объёмом $26\,253$ строки и $22$ столбца (на $24$ строки меньше исходного за счёт формирования лаговых признаков \texttt{ghi\_lag\_1}, \texttt{ghi\_lag\_24} и скользящего среднего \texttt{ghi\_roll\_3} с использованием сдвига \texttt{shift(1)} во избежание утечки данных).
+
+\section{Построение базовой модели и честная валидация}
+
+\subsection{Постановка эксперимента и конвейер обработки}
+В качестве целевой переменной выбрана суммарная солнечная радиация $y = \text{GHI}$ ($\text{Вт}/\text{м}^2$). В матрицу признаков $X$ вошли $21$ числовой признак (астрономические, метеорологические, календарные, лаговые и скользящее среднее по прошлым часам). Целевой столбец \texttt{GHI} и дублирующий его по смыслу параметр \texttt{shortwave\_radiation} из Open-Meteo исключены.
+
+Для корректной оценки качества на временном ряде применено хронологическое разделение $80/20$:
+\begin{itemize}
+    \item обучающая выборка: с \texttt{2021-01-02 03:00:00} по \texttt{2023-05-27 04:00:00} ($21\,002$ строки);
+    \item тестовая выборка: с \texttt{2023-05-27 05:00:00} по \texttt{2023-12-31 23:00:00} ($5\,251$ строка).
+\end{itemize}
+
+Предобработка и модель объединены в единый конвейер \texttt{Pipeline} с \texttt{ColumnTransformer} (\texttt{StandardScaler} для числовых признаков и \texttt{LinearRegression} в качестве базовой модели). Обучение масштабирования выполняется строго внутри конвейера только на обучающей части. В качестве нижней границы качества использован тривиальный алгоритм \texttt{DummyRegressor(strategy='mean')}.
+
+\begin{lstlisting}[caption={Конвейер обучения базовой модели и расчёт метрик}]
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.linear_model import LinearRegression
+from sklearn.dummy import DummyRegressor
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+split = int(len(df) * 0.8)
+X_train, X_test = X.iloc[:split], X.iloc[split:]
+y_train, y_test = y.iloc[:split], y.iloc[split:]
+
+num_cols = X.select_dtypes(include=['number']).columns.tolist()
+cat_cols = X.select_dtypes(include=['object', 'category']).columns.tolist()
+
+preprocessor = ColumnTransformer([
+    ('num', StandardScaler(), num_cols),
+    ('cat', OneHotEncoder(handle_unknown='ignore'), cat_cols)
+])
+model = Pipeline([
+    ('prep', preprocessor),
+    ('clf', LinearRegression())
+])
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+\end{lstlisting}
+
+\subsection{Сравнение с тривиальной моделью и кросс-валидация}
+Результаты сравнения базовой линейной модели с тривиальной на тестовом периоде приведены в табл.~\ref{tab:baseline}. Линейная регрессия снижает $\text{MAE}$ в $5{,}5$ раза (до $37{,}291\text{ Вт}/\text{м}^2$, или $0{,}0373\text{ кВт}\cdot\text{ч}/\text{м}^2$ за час) и $\text{RMSE}$ примерно в $4$ раза, при этом коэффициент детерминации $R^2$ возрастает с $-0{,}012$ до $0{,}939$.
+
+\begin{table}[h!]
+\centering
+\caption{Сравнение базовой модели с тривиальной (разделение по времени)}
+\label{tab:baseline}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Модель} & \textbf{MAE, $\text{Вт}/\text{м}^2$} & \textbf{RMSE, $\text{Вт}/\text{м}^2$} & \textbf{$R^2$} \\
+\midrule
+Тривиальная модель (\texttt{DummyRegressor}) & 204{,}945 & 266{,}210 & $-0{,}012$ \\
+Линейная регрессия в \texttt{Pipeline} & \textbf{37{,}291} & \textbf{65{,}182} & \textbf{0{,}939} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Для проверки устойчивости оценки и демонстрации рисков утечки данных одна и та же модель была протестирована тремя способами (табл.~\ref{tab:cv_compare}).
+
+\begin{table}[h!]
+\centering
+\caption{Результаты модели при разных способах валидации}
+\label{tab:cv_compare}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Способ проверки} & \textbf{MAE, $\text{Вт}/\text{м}^2$} & \textbf{RMSE, $\text{Вт}/\text{м}^2$} & \textbf{$R^2$} \\
+\midrule
+Случайное разделение (\texttt{shuffle=True}) & 39{,}913 & 70{,}109 & 0{,}914 \\
+Разделение по времени (80/20) & 37{,}291 & 65{,}182 & 0{,}939 \\
+\texttt{TimeSeriesSplit}, 5 разбиений & $40{,}221 \pm 7{,}345$ & $67{,}639 \pm 14{,}901$ & $0{,}905 \pm 0{,}014$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Кросс-валидация \texttt{TimeSeriesSplit} даёт наиболее надёжную оценку для эксплуатации, так как показывает разброс ошибки по различным сезонам ($\text{MAE}$ меняется от $30{,}2$ до $50{,}8\text{ Вт}/\text{м}^2$). Эксперимент с преждевременным масштабированием (\texttt{StandardScaler} до разделения) не изменил метрики линейной модели ($\text{MAE} = 37{,}2913$, $\text{RMSE} = 65{,}1817$, $R^2 = 0{,}93932$) вследствие её инвариантности к линейному преобразованию признаков, однако для регуляризованных моделей и нейронных сетей подобная практика приводит к утечке. Намеренное добавление значения цели из будущего (\texttt{target\_next}) искусственно занизило ошибку до $\text{MAE} = 25{,}775\text{ Вт}/\text{м}^2$ ($R^2 = 0{,}958$); данный признак был удалён из рабочего набора.
+
+\subsection{Анализ ошибок прогноза}
+Визуальный анализ графиков <<факт --- прогноз>> (рис.~\ref{fig:fact_pred}) и диаграммы рассеяния (рис.~\ref{fig:scatter_pred}) выявил четыре систематических типа ошибок базовой линейной модели:
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.88\textwidth]{fig5_fact_pred.png}
+    \caption{Сравнение фактических и прогнозных значений GHI (первые 300 точек теста)}
+    \label{fig:fact_pred}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.58\textwidth]{fig6_scatter_pred.png}
+    \caption{Диаграмма рассеяния <<факт --- прогноз>>}
+    \label{fig:scatter_pred}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Отрицательные прогнозы ночью:} при фактической радиации $0\text{ Вт}/\text{м}^2$ модель предсказывает значения до $-70\text{ Вт}/\text{м}^2$, так как не учитывает физическое ограничение $\text{GHI} \ge 0$.
+    \item \textbf{Занижение пиков в ясные дни:} при высоких значениях радиации ($800$--$1000\text{ Вт}/\text{м}^2$) прогноз систематически ниже факта (например, $720$ против $870\text{ Вт}/\text{м}^2$).
+    \item \textbf{Сглаживание и запаздывание при переменной облачности:} резкие скачки $\text{GHI}$ сглаживаются из-за высокой зависимости прогноза от лага предыдущего часа.
+    \item \textbf{Завышение при резкой облачности:} отдельные точки с фактом $100$--$400\text{ Вт}/\text{м}^2$ получают прогноз $600$--$800\text{ Вт}/\text{м}^2$.
+\end{enumerate}
+
+\subsection{Основные выводы}
+\begin{enumerate}
+    \item Собранный из источников PVGIS [1] и Open-Meteo [2] датасет содержит $26\,277$ почасовых записей по $14$ признакам без единого пропуска и со строго выдержанным часовым шагом.
+    \item После пересчёта по формуле (\ref{eq:ghi_kwh}) и суммирования (\ref{eq:sums}) годовая суммарная инсоляция составила $1296{,}26\text{ кВт}\cdot\text{ч}/\text{м}^2$ в 2021 г., $1312{,}14\text{ кВт}\cdot\text{ч}/\text{м}^2$ в 2022 г. и $1365{,}14\text{ кВт}\cdot\text{ч}/\text{м}^2$ в 2023 г. (среднее --- $1324{,}51\text{ кВт}\cdot\text{ч}/\text{м}^2$).
+    \item Зафиксирована ярко выраженная сезонность: средняя летняя месячная сумма превышает среднюю зимнюю примерно в $4$ раза, а среднесуточный летний пик ($> 740\text{ Вт}/\text{м}^2$) более чем в $2{,}5$ раза выше зимнего ($\approx 275\text{ Вт}/\text{м}^2$).
+    \item Ключевым предиктором $\text{GHI}$ является высота солнца над горизонтом ($r = 0{,}89$), а ослабление радиации относительно ясного неба (отношение GHI к расчётной радиации по модели Haurwitz при высоте солнца выше $5^\circ$) сильнее всего связано с общей облачностью ($r = -0{,}57$), облачностью среднего яруса ($r = -0{,}55$) и относительной влажностью ($r = -0{,}53$).
+    \item Построена честная базовая модель (\texttt{StandardScaler} + \texttt{LinearRegression} в \texttt{Pipeline}) на $21$ признаке очищенного датасета ($26\,253$ строки). При хронологическом разделении 80/20 достигнуты метрики $\text{MAE} = 37{,}291\text{ Вт}/\text{м}^2$, $\text{RMSE} = 65{,}182\text{ Вт}/\text{м}^2$, $R^2 = 0{,}939$, что существенно превосходит тривиальную модель ($\text{MAE} = 204{,}945\text{ Вт}/\text{м}^2$, $R^2 = -0{,}012$). На кросс-валидации \texttt{TimeSeriesSplit} (5 разбиений) получено $\text{MAE} = 40{,}221 \pm 7{,}345\text{ Вт}/\text{м}^2$, $R^2 = 0{,}905 \pm 0{,}014$. Эти показатели зафиксированы как baseline проекта для дальнейшего сравнения с нелинейными моделями и введения ограничения $\text{GHI} \ge 0$.
+\end{enumerate}
+
+% ==================== СПИСОК ЛИТЕРАТУРЫ ====================
+\begin{thebibliography}{9}
+    \bibitem{pvgis} Photovoltaic Geographical Information System (PVGIS). European Commission, Joint Research Centre. --- URL: \url{https://re.jrc.ec.europa.eu/pvg_tools/en/}
+    \bibitem{openmeteo} Open-Meteo: Free Weather API. Historical Weather Data Documentation. --- URL: \url{https://open-meteo.com/en/docs/historical-weather-api}
+    \bibitem{lvovsky} Львовский С.М. Набор и верстка в системе \LaTeX. --- 3-е изд., испр. и доп. --- М.: МЦНМО, 2003. --- 448 с.
+    \bibitem{pandas} McKinney W. Python for Data Analysis: Data Wrangling with pandas, NumPy, and Jupyter. --- 3rd ed. --- O'Reilly Media, 2022.
+    \bibitem{mpl} Hunter J. D. Matplotlib: A 2D Graphics Environment // Computing in Science \& Engineering. --- 2007. --- Vol. 9, No. 3. --- P. 90--95.
+\end{thebibliography}
+
+\end{document}
